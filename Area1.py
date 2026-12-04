@@ -101,8 +101,6 @@ class C1:
         if self.distancia_ate(comida) <30:
             self.fome = 100
             self.vida += 5
-            if self.vida >= 100:
-                self.vida = 100
             self.lembrar_presa(
                 comida.x,
                 comida.y
@@ -123,6 +121,12 @@ class C1:
             self.alvo = comida
         if self.distancia_ate(comida) > self.distancia_ate(comida2):
             self.alvo = comida2
+    def atualizar_vida(self):
+        if self.vida < 0:
+            self.vida = 0
+            return
+        if self.vida > 100:
+            self.vida = 100
             
 
 
@@ -133,11 +137,11 @@ class C1:
             self.medo -= 0.01
  
     def atualizar_fome(self):
-        self.fome -= 0.01
+        self.fome -= 0.05
         self.velocidade = self.velocidade_base
         if self.fome < 0 :
             self.fome = 0
-        if self.fome <= 35:
+        if self.fome <= 65:
             self.vida -= 0.1
     def atualizar_agressividade(self):
         self.agressividade = (
@@ -244,6 +248,7 @@ class C1:
         self.interagir()
         self.observar(comida,comida2,ameaca)
         self.decidir()
+        self.atualizar_vida()
         self.atualizar_prioridades()
         self.atualizar_fome()
         self.atualizar_fuga()

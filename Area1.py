@@ -149,24 +149,22 @@ class C1:
             self.velocidade_x = random.randint(-5,5)
             self.velocidade_y = random.randint(-5,5)
     def observar(self,comida,comida2,ameaca):
-        distancia_comida = self.distancia_ate(comida)
-        distancia_comida = self.distancia_ate(comida2)
-        distancia_ameaca = self.distancia_ate(ameaca)
-        print("comida")
-        distancia_comida = (
-            (comida.x - self.x) ** 2 +
-            (comida.y - self.y) ** 2
-        ) ** 0.5
-        if distancia_comida < 150:
-            self.alvo = comida
-        distancia_comida = (
-            (comida2.x - self.x) ** 2 +
-            (comida2.y - self.y) ** 2
-        ) ** 0.5
-        if distancia_comida < 150:
-            self.alvo = comida2
+        print("observarcomida")
+        distancias = {
+        comida: self.distancia_ate(comida),
+        comida2: self.distancia_ate(comida2)
+        }
+        presas_detectadas = [
+            (presa, distancia)
+            for presa, distancia in distancias.items()
+            if distancia < 150
+        ]
+        if presas_detectadas:
+            self.alvo = min(presas_detectadas, key=lambda item: item[1])[0]
         else:
             self.alvo = None
+        print("observarameaca")
+        distancia_ameaca = self.distancia_ate(ameaca)
         print("perigo")
         distancia_ameaca = (
             (ameaca.x - self.x) ** 2 +
@@ -248,7 +246,6 @@ class C1:
         self.decidir()
         self.atualizar_prioridades()
         self.atualizar_fome()
-        self.detectar_comida()
         self.atualizar_fuga()
         self.atualizar_medo()
         self.atualizar_agressividade()
@@ -257,9 +254,13 @@ class C1:
         print(self.prioridade_comida)
         print(self.memoria_perigo)
         print(self.prioridade_fuga)
+        print("vida V")
         print(self.vida)
+        print("fome V")
         print(self.fome)
+        print("medo v")
         print(self.medo)
+        print("agr V")
         print(self.agressividade)
         janela.after(20, self.atualizar)
 
